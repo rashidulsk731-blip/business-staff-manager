@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium Staff Management</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f6fb;
+  color:#172033;
+}
+
+header{
+  background:linear-gradient(135deg,#0d1633,#24143b);
+  color:white;
+  padding:30px 18px 75px;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+header h1{
+  font-size:28px;
+}
+
+header p{
+  color:#b9c2d8;
+  margin-top:6px;
+}
+
+main{
+  max-width:1100px;
+  margin:-45px auto 30px;
+  padding:0 14px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  border:1px solid #e5e9f1;
+  box-shadow:0 10px 30px #16213a12;
+}
+
+.card small{
+  color:#737d91;
+}
+
+.card b{
+  display:block;
+  font-size:26px;
+  margin-top:7px;
+}
+
+.panel{
+  background:white;
+  padding:20px;
+  margin-top:18px;
+  border-radius:20px;
+  border:1px solid #e5e9f1;
+  box-shadow:0 10px 30px #16213a12;
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.toolbar input,
+.toolbar select{
+  flex:1;
+  min-width:150px;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #d9deea;
+  border-radius:10px;
+  background:white;
+}
+
+textarea{
+  min-height:80px;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.gold{
+  background:#d8b765;
+}
+
+.dark{
+  background:#17213f;
+  color:white;
+}
+
+.light{
+  background:#edf0f6;
+}
+
+.red{
+  background:#ffe7e7;
+  color:#a11;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+}
+
+th,
+td{
+  text-align:left;
+  padding:11px 7px;
+  border-bottom:1px solid #edf0f4;
+  font-size:13px;
+}
+
+th{
+  color:#6d7689;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#071025aa;
+  padding:18px;
+  overflow:auto;
+  z-index:10;
+}
+
+.modal.show{
+  display:block;
+}
+
+.modal-box{
+  max-width:720px;
+  margin:25px auto;
+  background:white;
+  border-radius:22px;
+  padding:22px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.field{
+  margin-top:12px;
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  color:#667086;
+  margin-bottom:6px;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  justify-content:flex-end;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+
+.note{
+  color:#6d7689;
+  font-size:12px;
+  margin-top:12px;
+}
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:#7b8497;
+}
+
+@media(max-width:750px){
+
+  .cards{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  table{
+    display:block;
+    overflow:auto;
+    white-space:nowrap;
+  }
+
+}
+
+@media(max-width:500px){
+
+  .cards{
+    grid-template-columns:1fr 1fr;
+  }
+
+  header h1{
+    font-size:23px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<h1>✦ Premium Staff Management</h1>
+
+<p>
+Staff List • Salary • Commission • Monthly হিসাপ
+</p>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<!-- DASHBOARD -->
+
+<div class="cards">
+
+<div class="card">
+<small>Total Staff</small>
+<b id="totalStaff">0</b>
+</div>
+
+<div class="card">
+<small>Active Staff</small>
+<b id="activeStaff">0</b>
+</div>
+
+<div class="card">
+<small>Total Salary</small>
+<b id="totalSalary">₹0</b>
+</div>
+
+<div class="card">
+<small>Total Commission</small>
+<b id="totalCommission">₹0</b>
+</div>
+
+</div>
+
+
+<!-- STAFF LIST -->
+
+<div class="panel">
+
+<div class="toolbar">
+
+<input
+id="search"
+placeholder="🔎 Name / Mobile / Department"
+>
+
+<select id="departmentFilter">
+
+<option value="">
+All Departments
+</option>
+
+<option>
+Manager
+</option>
+
+<option>
+Customer Service
+</option>
+
+<option>
+Sales & Marketing
+</option>
+
+<option>
+Design Department
+</option>
+
+</select>
+
+
+<button
+class="gold"
+onclick="openAddStaff()"
+>
+＋ Add Staff
+</button>
+
+
+<button
+class="light"
+onclick="backupData()"
+>
+⬇ Backup
+</button>
+
+
+<button
+class="dark"
+onclick="shareAllStaff()"
+>
+📱 WhatsApp
+</button>
+
+</div>
+
+
+<div id="staffList"></div>
+
+</div>
+
+
+
+<!-- MONTHLY ACCOUNT -->
+
+<div class="panel">
+
+<h3>📊 Monthly Business হিসাপ</h3>
+
+<br>
+
+<div class="toolbar">
+
+<input
+id="month"
+type="month"
+>
+
+<input
+id="otherIncome"
+type="number"
+placeholder="Other Income ₹"
+>
+
+<input
+id="expenses"
+type="number"
+placeholder="Expenses ₹"
+>
+
+<button
+class="dark"
+onclick="saveMonthlyAccount()"
+>
+Save
+</button>
+
+</div>
+
+
+<div
+id="accountSummary"
+class="note"
+>
+</div>
+
+</div>
+
+
+
+<div class="panel">
+
+<b>⚠️ Important</b>
+
+<p class="note">
+
+Staff data এই browser-ৰ Local Storage-ত save হয়।
+ফোন বা browser data clear কৰিলে data হেৰুৱাব পাৰে।
+সেয়ে মাজে মাজে Backup button ব্যৱহাৰ কৰক।
+
+</p>
+
+</div>
+
+
+</main>
+
+
+
+<!-- ADD / EDIT STAFF MODAL -->
+
+<div
+id="staffModal"
+class="modal"
+>
+
+<div class="modal-box">
+
+<h2 id="modalTitle">
+Add Staff
+</h2>
+
+
+<form id="staffForm">
+
+<input
+type="hidden"
+id="staffId"
+>
+
+
+<div class="grid">
+
+
+<div class="field">
+
+<label>
+Staff Name *
+</label>
+
+<input
+id="staffName"
+required
+placeholder="Full Name"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Mobile Number *
+</label>
+
+<input
+id="staffMobile"
+required
+inputmode="numeric"
+placeholder="10 digit mobile"
+>
+
+</div>
+
+
+
+<div class="field full">
+
+<label>
+Full Address *
+</label>
+
+<textarea
+id="staffAddress"
+required
+placeholder="Full Address"
+></textarea>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Department *
+</label>
+
+<select
+id="staffDepartment"
+>
+
+<option>
+Manager
+</option>
+
+<option>
+Customer Service
+</option>
+
+<option>
+Sales & Marketing
+</option>
+
+<option>
+Design Department
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Joining Date
+</label>
+
+<input
+id="joiningDate"
+type="date"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Monthly Salary ₹
+</label>
+
+<input
+id="salary"
+type="number"
+min="0"
+placeholder="Salary"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Monthly Commission ₹
+</label>
+
+<input
+id="commission"
+type="number"
+min="0"
+placeholder="Commission"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Working Hours
+</label>
+
+<input
+id="workingHours"
+placeholder="10 AM - 6 PM"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Status
+</label>
+
+<select id="status">
+
+<option>
+Active
+</option>
+
+<option>
+Inactive
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="field full">
+
+<label>
+Notes
+</label>
+
+<textarea
+id="notes"
+placeholder="Additional information"
+></textarea>
+
+</div>
+
+
+</div>
+
+
+<div class="actions">
+
+<button
+type="button"
+class="light"
+onclick="closeModal()"
+>
+Cancel
+</button>
+
+
+<button
+type="submit"
+class="gold"
+>
+Save Staff
+</button>
+
+</div>
+
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const STAFF_KEY =
+"premium_staff_data";
+
+const ACCOUNT_KEY =
+"premium_staff_accounts";
+
+
+let staff =
+JSON.parse(
+localStorage.getItem(STAFF_KEY) || "[]"
+);
+
+
+let accounts =
+JSON.parse(
+localStorage.getItem(ACCOUNT_KEY) || "{}"
+);
+
+
+
+function money(number){
+
+return "₹" +
+Number(number || 0)
+.toLocaleString("en-IN");
+
+}
+
+
+
+function render(){
+
+const search =
+document
+.getElementById("search")
+.value
+.toLowerCase();
+
+
+const department =
+document
+.getElementById("departmentFilter")
+.value;
+
+
+const filtered =
+staff.filter(function(s){
+
+const matchSearch =
+(
+s.name +
+" " +
+s.mobile +
+" " +
+s.department
+)
+.toLowerCase()
+.includes(search);
+
+
+const matchDepartment =
+!department ||
+s.department === department;
+
+
+return matchSearch &&
+matchDepartment;
+
+});
+
+
+
+document
+.getElementById("totalStaff")
+.textContent =
+staff.length;
+
+
+
+document
+.getElementById("activeStaff")
+.textContent =
+staff.filter(
+s => s.status === "Active"
+).length;
+
+
+
+document
+.getElementById("totalSalary")
+.textContent =
+money(
+staff.reduce(
+(total,s) =>
+total + Number(s.salary || 0),
+0
+)
+);
+
+
+
+document
+.getElementById("totalCommission")
+.textContent =
+money(
+staff.reduce(
+(total,s) =>
+total + Number(s.commission || 0),
+0
+)
+);
+
+
+
+if(filtered.length === 0){
+
+document
+.getElementById("staffList")
+.innerHTML =
+
+`
+<div class="empty">
+
+No Staff Found.
+
+<br><br>
+
+“＋ Add Staff” button-ত click কৰি
+নতুন Staff যোগ কৰক।
+
+</div>
+`;
+
+return;
+
+}
+
+
+
+let html = `
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Mobile</th>
+
+<th>Salary</th>
+
+<th>Commission</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+`;
+
+
+
+filtered.forEach(function(s){
+
+html += `
+
+<tr>
+
+<td>
+
+<b>${escapeHTML(s.name)}</b>
+
+<br>
+
+<small>
+${escapeHTML(s.joining || "")}
+</small>
+
+</td>
+
+
+<td>
+${escapeHTML(s.department)}
+</td>
+
+
+<td>
+${escapeHTML(s.mobile)}
+</td>
+
+
+<td>
+${money(s.salary)}
+</td>
+
+
+<td>
+${money(s.commission)}
+</td>
+
+
+<td>
+${escapeHTML(s.status)}
+</td>
+
+
+<td>
+
+<button
+class="light"
+onclick="editStaff('${s.id}')"
+>
+Edit
+</button>
+
+
+<button
+class="red"
+onclick="deleteStaff('${s.id}')"
+>
+Delete
+</button>
+
+
+<button
+class="dark"
+onclick="shareStaff('${s.id}')"
+>
+WA
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+html += "</table>";
+
+
+document
+.getElementById("staffList")
+.innerHTML =
+html;
+
+
+renderAccount();
+
+}
+
+
+
+function escapeHTML(value){
+
+return String(value || "")
+.replace(
+/[&<>"']/g,
+function(char){
+
+const map = {
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+};
+
+return map[char];
+
+}
+);
+
+}
+
+
+
+function openAddStaff(){
+
+resetForm();
+
+document
+.getElementById("modalTitle")
+.textContent =
+"Add Staff";
+
+document
+.getElementById("staffModal")
+.classList
+.add("show");
+
+}
+
+
+
+function closeModal(){
+
+document
+.getElementById("staffModal")
+.classList
+.remove("show");
+
+}
+
+
+
+function resetForm(){
+
+document
+.getElementById("staffForm")
+.reset();
+
+document
+.getElementById("staffId")
+.value = "";
+
+}
+
+
+
+function editStaff(id){
+
+const s =
+staff.find(
+item => item.id === id
+);
+
+if(!s) return;
+
+
+document
+.getElementById("modalTitle")
+.textContent =
+"Edit Staff";
+
+
+document
+.getElementById("staffId")
+.value =
+s.id;
+
+
+document
+.getElementById("staffName")
+.value =
+s.name;
+
+
+document
+.getElementById("staffMobile")
+.value =
+s.mobile;
+
+
+document
+.getElementById("staffAddress")
+.value =
+s.address;
+
+
+document
+.getElementById("staffDepartment")
+.value =
+s.department;
+
+
+document
+.getElementById("joiningDate")
+.value =
+s.joining;
+
+
+document
+.getElementById("salary")
+.value =
+s.salary;
+
+
+document
+.getElementById("commission")
+.value =
+s.commission;
+
+
+document
+.getElementById("workingHours")
+.value =
+s.workingHours;
+
+
+document
+.getElementById("status")
+.value =
+s.status;
+
+
+document
+.getElementById("notes")
+.value =
+s.notes;
+
+
+document
+.getElementById("staffModal")
+.classList
+.add("show");
+
+}
+
+
+
+document
+.getElementById("staffForm")
+.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+
+const id =
+document
+.getElementById("staffId")
+.value ||
+Date.now().toString();
+
+
+const staffData = {
+
+id:id,
+
+name:
+document
+.getElementById("staffName")
+.value,
+
+mobile:
+document
+.getElementById("staffMobile")
+.value,
+
+address:
+document
+.getElementById("staffAddress")
+.value,
+
+department:
+document
+.getElementById("staffDepartment")
+.value,
+
+joining:
+document
+.getElementById("joiningDate")
+.value,
+
+salary:
+document
+.getElementById("salary")
+.value || 0,
+
+commission:
+document
+.getElementById("commission")
+.value || 0,
+
+workingHours:
+document
+.getElementById("workingHours")
+.value,
+
+status:
+document
+.getElementById("status")
+.value,
+
+notes:
+document
+.getElementById("notes")
+.value
+
+};
+
+
+
+const index =
+staff.findIndex(
+s => s.id === id
+);
+
+
+if(index >= 0){
+
+staff[index] =
+staffData;
+
+}else{
+
+staff.push(
+staffData
+);
+
+}
+
+
+localStorage.setItem(
+STAFF_KEY,
+JSON.stringify(staff)
+);
+
+
+closeModal();
+
+render();
+
+});
+
+
+
+function deleteStaff(id){
+
+if(
+confirm(
+"এই Staff-জনক Delete কৰিবনে?"
+)
+){
+
+staff =
+staff.filter(
+s => s.id !== id
+);
+
+
+localStorage.setItem(
+STAFF_KEY,
+JSON.stringify(staff)
+);
+
+
+render();
+
+}
+
+}
+
+
+
+function staffMessage(s){
+
+return `*STAFF DETAILS*
+
+━━━━━━━━━━━━━━
+
+Department: ${s.department}
+
+Name: ${s.name}
+
+Mobile: ${s.mobile}
+
+Address: ${s.address}
+
+Joining Date: ${s.joining || "N/A"}
+
+Monthly Salary: ${money(s.salary)}
+
+Commission: ${money(s.commission)}
+
+Working Hours: ${s.workingHours || "N/A"}
+
+Status: ${s.status}
+
+Notes: ${s.notes || "N/A"}
+
+━━━━━━━━━━━━━━
+
+Premium Staff Management Portal`;
+
+}
+
+
+
+function shareStaff(id){
+
+const s =
+staff.find(
+item => item.id === id
+);
+
+if(!s) return;
+
+
+const url =
+"https://wa.me/?text=" +
+encodeURIComponent(
+staffMessage(s)
+);
+
+
+window.open(
+url,
+"_blank"
+);
+
+}
+
+
+
+function shareAllStaff(){
+
+let message =
+"*STAFF LIST SUMMARY*\n\n";
+
+
+staff.forEach(function(s){
+
+message +=
+
+`${s.name} | ${s.department} | ${s.mobile} | Salary ${money(s.salary)} | Commission ${money(s.commission)}\n`;
+
+});
+
+
+window.open(
+"https://wa.me/?text=" +
+encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+
+
+function backupData(){
+
+const data = {
+
+staff:staff,
+
+accounts:accounts
+
+};
+
+
+const blob =
+new Blob(
+[
+JSON.stringify(
+data,
+null,
+2
+)
+],
+{
+type:"application/json"
+}
+);
+
+
+const link =
+document.createElement("a");
+
+
+link.href =
+URL.createObjectURL(blob);
+
+
+link.download =
+"staff-management-backup.json";
+
+
+link.click();
+
+}
+
+
+
+function saveMonthlyAccount(){
+
+const month =
+document
+.getElementById("month")
+.value ||
+new Date()
+.toISOString()
+.slice(0,7);
+
+
+accounts[month] = {
+
+income:
+Number(
+document
+.getElementById("otherIncome")
+.value || 0
+),
+
+expenses:
+Number(
+document
+.getElementById("expenses")
+.value || 0
+)
+
+};
+
+
+localStorage.setItem(
+ACCOUNT_KEY,
+JSON.stringify(accounts)
+);
+
+
+renderAccount();
+
+}
+
+
+
+function renderAccount(){
+
+const month =
+document
+.getElementById("month")
+.value ||
+new Date()
+.toISOString()
+.slice(0,7);
+
+
+const account =
+accounts[month] ||
+{
+income:0,
+expenses:0
+};
+
+
+const salary =
+staff.reduce(
+(total,s) =>
+total +
+Number(s.salary || 0),
+0
+);
+
+
+const commission =
+staff.reduce(
+(total,s) =>
+total +
+Number(s.commission || 0),
+0
+);
+
+
+const balance =
+account.income -
+salary -
+commission -
+account.expenses;
+
+
+document
+.getElementById("accountSummary")
+.innerHTML =
+
+`
+
+<b>${month}</b>
+
+<br><br>
+
+Salary:
+${money(salary)}
+
+&nbsp; • &nbsp;
+
+Commission:
+${money(commission)}
+
+&nbsp; • &nbsp;
+
+Other Income:
+${money(account.income)}
+
+&nbsp; • &nbsp;
+
+Expenses:
+${money(account.expenses)}
+
+&nbsp; • &nbsp;
+
+Balance:
+<b>${money(balance)}</b>
+
+`;
+
+}
+
+
+
+document
+.getElementById("search")
+.addEventListener(
+"input",
+render
+);
+
+
+document
+.getElementById("departmentFilter")
+.addEventListener(
+"change",
+render
+);
+
+
+document
+.getElementById("month")
+.value =
+new Date()
+.toISOString()
+.slice(0,7);
+
+
+render();
+
+</script>
+
+</body>
+  </html>
